@@ -1,0 +1,60 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isExamOwner(examId) {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/exams/$(examId)) &&
+        get(/databases/$(database)/documents/exams/$(examId)).data.teacherUid == request.auth.uid;
+    }
+
+    function validStudentSubmission(examId) {
+      let exam = get(/databases/$(database)/documents/exams/$(examId)).data;
+      let data = request.resource.data;
+      return exists(/databases/$(database)/documents/exams/$(examId))
+        && exam.active == true
+        && data.examId == examId
+        && data.roomCode == exam.roomCode
+        && data.className is string
+        && data.className.size() >= 1
+        && data.className.size() <= 20
+        && data.seatNumber is string
+        && data.seatNumber.size() >= 1
+        && data.seatNumber.size() <= 10
+        && !('studentName' in data)
+        && !('name' in data)
+        && !('email' in data)
+        && data.answers is list
+        && data.answers.size() >= 1
+        && data.answers.size() <= 30;
+    }
+
+    // 考卷公開題目資訊（不含參考答案）
+    match /exams/{examId} {
+      // 學生憑已知 examId 單筆讀取題目；禁止學生 list 全站所有教師考卷
+      allow get: if resource.data.active == true || (isSignedIn() && resource.data.teacherUid == request.auth.uid);
+      allow list: if isSignedIn() && resource.data.teacherUid == request.auth.uid;
+      allow create: if isSignedIn()
+        && request.resource.data.teacherUid == request.auth.uid
+        && request.resource.data.roomCode is string
+        && request.resource.data.roomCode.size() >= 4;
+      allow update, delete: if isSignedIn() && resource.data.teacherUid == request.auth.uid;
+
+      // 教師專用參考答案與評分規準（學生不可讀寫）
+      match /private/{docId} {
+        allow read, write: if isExamOwner(examId);
+      }
+
+      // 學生作答紀錄（文件 ID 建議為 className_seatNumber，禁止學生覆寫已存在紀錄或窺視他人考卷）
+      match /submissions/{submissionId} {
+        allow read: if isExamOwner(examId);
+        allow create: if validStudentSubmission(examId)
+          && !exists(/databases/$(database)/documents/exams/$(examId)/submissions/$(submissionId));
+        allow update, delete: if isExamOwner(examId);
+      }
+    }
+  }
+}

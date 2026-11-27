@@ -1,0 +1,13 @@
+{
+  "name": "math-handwriting-grading-functions",
+  "description": "Firebase Cloud Functions for multi-provider AI math handwriting grading",
+  "version": "1.0.0",
+  "engines": {
+    "node": "20"
+  },
+  "main": "index.js",
+  "dependencies": {
+    "firebase-admin": "^12.7.0",
+    "firebase-functions": "^6.1.0"
+  }
+}

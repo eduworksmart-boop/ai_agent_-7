@@ -7,14 +7,22 @@
 - **Google Drive 資料夾**：`https://drive.google.com/drive/folders/1J5n0H1KdVdVNeHZXqkxIALozWKXsCP6Y`
 
 ## 本次完成進度（2026-11-27）
-1. **環境盤點與認證確認**：
-   - 確認雲端 VM 已安裝 `git`（2.56.1）、`gh`（2.103.3，帳號 `eduworksmart-boop`）、`gdrive`（帳號 `edu.worksmart@gmail.com`）、`uv`、`python3`（3.12.16）、`node`（v22.23.5）。
-2. **專案初始化完成**：
-   - 建立私有 GitHub Repo `eduworksmart-boop/ai_agent_-7` 並完成本地 Git `main` 分支初始化。
-   - 建立專案核心文件：`AGENTS.md`、`ANTIGRAVITY.md`、`README.md`、`.gitignore`、`專案工作流程.md`、`handoff.md`。
-   - 納入專案技能 `.agents/skills/05-workflow/SKILL.md` 與雲端環境設定 `.agents/environment.json`。
-   - 將初始專案駕駛艙文件同步上傳至 Google Drive `ai_agent_基本功7` 資料夾。
+1. **RDQ 需求探索與規格確認**：
+   - 依 `rdq` 技能完成 2 輪訪談（6 題）＋ 象限Ⅳ 5 條建議採納，規格卡已確認（`status: confirmed`）：
+     `rdq/RDQ-spec-math-handwriting-grading-web-20261127.md`
+2. **網站前後端與 Firebase 安全規則建置**：
+   - **前端（`public/`）**：
+     - 首頁／路由（`index.html`, `js/app.js`, `css/styles.css`）
+     - 集中設定檔（`js/config.js`）：管理模型清單、批改 Prompt、1600px 壓縮參數與 Firebase 設定
+     - 學生端（`js/student.js`, `js/handwriting-canvas.js`, `js/image-utils.js`）：支援單題／整份考卷、場次代碼驗證、班級座號記錄（不含姓名）、觸控手寫畫布（`localStorage` 自動暫存）與手機拍照壓縮上傳
+     - 教師端（`js/teacher.js`, `js/csv-export.js`）：Google 登入、雙模式派題、離線 QR Code 分享、多模型 AI 批改與低信心標記「待教師複核」、人工調分與 UTF-8 BOM CSV 匯出
+     - 儲存適配層（`js/storage-adapter.js`）：支援「Firebase 雲端模式」與「單機展示模式（Demo Mode）」
+   - **後端與規則（`functions/`, `firestore.rules`, `storage.rules`, `firebase.json`）**：
+     - Cloud Functions v2 `gradeSubmission`（`functions/index.js`, `functions/grading-core.js`）代理呼叫 Gemini / OpenAI / Claude，教師 API Key 僅隨單次請求傳送、不寫入資料庫
+     - Firestore 與 Storage 安全規則限制場次代碼、防誤覆寫、圖檔上限 2MB 與教師專用參考答案隔離
+3. **測試驗證**：
+   - `node --check` 全部 JS 語法通過，`node --test tests/grading.test.mjs` 5/5 項全數通過。
 
 ## 下次開工建議
-- 執行「開工」檢核：讀取 `AGENTS.md`、`handoff.md`、`專案工作流程.md` 與 `git status`。
-- 請指示本次《ai_agent_基本功7》的具體教學主題、素材來源或自動化工作流目標，即可開始實作。
+- 依使用者確認提交並推送本次網站程式碼至 GitHub。
+- 若要連上正式 Firebase：填入 `.firebaserc` 與 `public/js/config.js`（或於網頁右上角設定），執行 `npm install --prefix functions && firebase deploy`。

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0" />
+  <title>數筆批改｜數學手寫作答與 AI 自動批改網站</title>
+  <meta name="description" content="支援教師派發單題與整份數學考卷、學生網頁手寫或拍照壓縮上傳、班級座號資料庫記錄，以及多模型 AI 自動批改與 CSV 成績匯出。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" id="brand-home-link" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">∑</span>
+        <span class="brand-text">數筆批改</span>
+      </a>
+      <span id="runtime-mode-badge" class="mode-badge mode-demo">單機展示模式 (Demo)</span>
+    </div>
+  </header>
+
+  <main id="app-root" class="container main-content"></main>
+
+  <script src="./js/vendor/qrcode.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

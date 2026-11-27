@@ -31,3 +31,10 @@ $RECYCLE.BIN/
 *.swp
 *.log
 temp_*
+
+# Firebase 本機快取與專案綁定檔
+.firebase/
+.firebaserc
+firebase-debug*.log
+functions/node_modules/
+
