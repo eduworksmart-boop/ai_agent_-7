@@ -1,0 +1,3 @@
+{
+  "install": "bash -lc 'for cmd in git gh gdrive python3 uv node; do command -v \"$cmd\" >/dev/null 2>&1 || { echo \"Missing required tool: $cmd\" >&2; exit 1; }; done; echo \"Environment check OK: git gh gdrive python3 uv node\"'"
+}

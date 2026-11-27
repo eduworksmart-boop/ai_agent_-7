@@ -1,0 +1,33 @@
+# 敏感資訊防護
+.env
+.env.*
+*.key
+*.pem
+*.token
+credentials.json
+token.json
+secrets/
+
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Node.js
+node_modules/
+.npm/
+
+# 作業系統暫存檔
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# 編輯器與日誌暫存檔
+.vscode/
+.idea/
+*.swp
+*.log
+temp_*
